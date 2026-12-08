@@ -1,6 +1,6 @@
 # SubSlash — AI Subscription Killer (real backend)
 
-**Identify recurring subscription charges in bank statements, uncover unnecessary expenses, and access actionable cancellation guides.**
+**AI subscription management tool for detecting recurring bank statement charges and generating actionable cancellation guides.**
 
 > **[Open the live app →](https://subslash-two.vercel.app)**
 >
