@@ -1,32 +1,12 @@
-# SubSlash — Skill: Subscription Cancellation Assistant
+# subslash — Application guide
 
-## What this skill does
-SubSlash scans bank statements, automatically identifies recurring subscriptions using AI, and generates step-by-step cancellation guides for each service.
+Analyze synthetic statements for recurring charges with Gemini when configured; cancellation guides are supplied from a local file. No automatic cancellation.
 
-## Capabilities
-- **Bank statement scanning** — Parses transaction history for recurring charges
-- **Subscription identification** — AI detects recurring services (Netflix, Spotify, gym, etc.)
-- **Cancel guides** — Step-by-step instructions to cancel each subscription
-- **Recurring charge detection** — Finds charges that repeat monthly/yearly
+## Local usage
 
-## How to invoke
 ```bash
-git clone https://github.com/Rudra-Attri-Pandey/subslash.git
-cd subslash
 npm install
-npm run dev
-# Open http://localhost:3007
-
-# Live app: https://subslash-two.vercel.app
+npm start
 ```
 
-## Input/Output
-- **Input:** Bank statement (PDF/text/CSV)
-- **Output:** List of recurring subscriptions, cancel guides per service
-
-## Stack
-- Express.js backend
-- NVIDIA Nemotron 3 Ultra 550B
-
-## License
-MIT License 2026 — VoidReformer
+Default port: 3012. Consult the README and environment example for configuration. Express.js backend. Existing package manifest declares ISC; licensing terms are unchanged.
