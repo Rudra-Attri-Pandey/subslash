@@ -1,5 +1,7 @@
 # SubSlash — AI Subscription Killer (real backend)
 
+[![CI](https://github.com/Rudra-Attri-Pandey/subslash/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Rudra-Attri-Pandey/subslash/actions/workflows/ci.yml)
+
 **AI subscription management tool for detecting recurring bank statement charges and generating actionable cancellation guides.**
 
 > **[Open the live app →](https://subslash-two.vercel.app)**
