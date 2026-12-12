@@ -1,0 +1,26 @@
+# SubSlash
+
+> SubSlash is an Express web app (ISC) that scans a bank statement as PDF, CSV or TXT, or pasted text, and asks Gemini to find recurring subscription charges, then joins them with cancellation guides from `guides.json`. It is stateless. Without `GEMINI_API_KEY` the UI and labeled sample data still work, but `/api/scan` returns an honest 503. There is no OCR and no auth.
+
+Run locally with Node 22: `npm install`, then `npm start`, and open
+http://localhost:3012. Verify with `node --test test/api.test.cjs`; there is no
+`npm test` script yet.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/Rudra-Attri-Pandey/subslash/main/README.md): run steps, API table and the honest capability list
+- [SKILL.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/subslash/main/SKILL.md): capabilities, input limits and invocation
+- [AGENTS.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/subslash/main/AGENTS.md): repo rules, layout and commands for coding agents
+- [ROOM.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/subslash/main/ROOM.md): shared board - current state, open tasks, claim protocol
+- [CONTRIBUTING.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/subslash/main/CONTRIBUTING.md): contribution and PR expectations
+- [SECURITY.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/subslash/main/SECURITY.md): vulnerability reporting and data rules
+- [RELEASING.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/subslash/main/RELEASING.md): release readiness checklist
+- [CHANGELOG.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/subslash/main/CHANGELOG.md): unreleased changes and known limitations
+- [guides.json](https://raw.githubusercontent.com/Rudra-Attri-Pandey/subslash/main/guides.json): cancellation directory
+- [API regression test](https://raw.githubusercontent.com/Rudra-Attri-Pandey/subslash/main/test/api.test.cjs): the current test suite
+
+## Optional
+
+- [CLAUDE.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/subslash/main/CLAUDE.md): Claude Code entry point
+- [GEMINI.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/subslash/main/GEMINI.md): Gemini CLI and Antigravity entry point
+- [License](https://raw.githubusercontent.com/Rudra-Attri-Pandey/subslash/main/LICENSE): ISC
