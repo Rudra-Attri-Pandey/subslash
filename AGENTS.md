@@ -77,3 +77,8 @@ key; it exercises health, validation, guides and the keyless 503.
 - `git status` shows no `.env`, uploads, logs or `node_modules`
 - The board row is updated in `ROOM.md` and an entry is appended to
   `docs/JOURNAL.md`
+
+## Launch remediation (18 Dec 2026)
+
+- Launch remediation (18 Dec 2026): same-origin browser CORS is accepted on any deployment host; `CORS_ORIGINS` is only a cross-origin allowlist and disallowed state-changing requests get HTTP 403 (not 500). Keyless `/api/scan` returns an honest 503; sample data is labeled demo only; there is no export endpoint. Hosted AI latency is under investigation. Production verification is pending redeploy.
+- Run `node --test test/api.test.cjs` before committing API changes; tests set `CORS_ORIGINS` explicitly for the CORS regression test.
