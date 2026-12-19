@@ -24,3 +24,8 @@ http://localhost:3012. Verify with `node --test test/api.test.cjs`; there is no
 - [CLAUDE.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/subslash/main/CLAUDE.md): Claude Code entry point
 - [GEMINI.md](https://raw.githubusercontent.com/Rudra-Attri-Pandey/subslash/main/GEMINI.md): Gemini CLI and Antigravity entry point
 - [License](https://raw.githubusercontent.com/Rudra-Attri-Pandey/subslash/main/LICENSE): ISC
+
+## Launch notes
+
+- Launch remediation (18 Dec 2026): same-origin browser CORS is accepted on any deployment host; `CORS_ORIGINS` is only a cross-origin allowlist and disallowed state-changing requests get HTTP 403 (not 500). Keyless `/api/scan` returns an honest 503; sample data is labeled demo only; there is no export endpoint. Hosted AI latency is under investigation. Production verification is pending redeploy.
+- Live app and genuine screenshot: see the README "Launch readiness check (18 Dec 2026)" section.

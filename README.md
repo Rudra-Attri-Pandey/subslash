@@ -79,3 +79,20 @@ graph TD
 ```
 
 `guides.json` holds the cancellation directory (`{ "Merchant": { "steps": [...], "link": "..." } }`) — edit it to add merchants; no client change needed.
+
+---
+
+## Launch readiness check (18 Dec 2026)
+
+- **Live app:** https://subslash-two.vercel.app
+- **Source:** https://github.com/Rudra-Attri-Pandey/subslash
+- **Screenshots:** ![Dashboard](docs/screenshots/dashboard.png)
+
+  _Genuine capture of this app running against synthetic data during the launch audit on 18 Dec 2026; not a mockup. Promotional graphics are stored separately and labeled as promotional._
+- **Tests:** `npm install` then `node --test test/api.test.cjs`. The same command runs in CI on every push.
+- **Deployment status:** the CORS/auth remediation in this branch is **not yet deployed to production**. Local and CI results are local evidence only; hosted verification is pending a redeploy.
+
+- **Verified locally:** statement text upload/extraction and `POST /api/scan` AI detection work only with `GEMINI_API_KEY`. In keyless mode `/api/scan` returns an honest `503` and the "Try sample data" view is labeled as local demo data only.
+- **No persistence and no export:** scans are stateless; there is no export/download endpoint.
+- **Fixed in this change:** mobile horizontal overflow at 360/390/768 px across dashboard, sample results, cancel modal, and workflow states (grid items constrained; subscription rows/actions wrap; regression test added).
+- **Known limitations:** hosted AI scan latency is flaky (observed timeouts at 45 s and 110 s, and one slow success at 68.6 s) and is under investigation. Hosted verification is pending redeploy.
