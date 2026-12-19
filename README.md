@@ -94,4 +94,5 @@ graph TD
 
 - **Verified locally:** statement text upload/extraction and `POST /api/scan` AI detection work only with `GEMINI_API_KEY`. In keyless mode `/api/scan` returns an honest `503` and the "Try sample data" view is labeled as local demo data only.
 - **No persistence and no export:** scans are stateless; there is no export/download endpoint.
-- **Known limitations:** hosted AI scan latency is flaky (observed timeouts at 45 s and 110 s, and one slow success at 68.6 s) and is under investigation; mobile results overflow at 390 px was observed (under remediation). Hosted verification is pending redeploy.
+- **Fixed in this change:** mobile horizontal overflow at 360/390/768 px across dashboard, sample results, cancel modal, and workflow states (grid items constrained; subscription rows/actions wrap; regression test added).
+- **Known limitations:** hosted AI scan latency is flaky (observed timeouts at 45 s and 110 s, and one slow success at 68.6 s) and is under investigation. Hosted verification is pending redeploy.
