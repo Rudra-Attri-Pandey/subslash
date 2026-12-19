@@ -26,6 +26,15 @@ test('health and invalid API request', async () => {
   } finally { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
 });
 
+test('mobile layout: subscription rows and grid items wrap at 360-768px', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8');
+  assert.match(css, /\.dashboard-grid\s*>\s*\*\s*\{[^}]*min-width:\s*0/);
+  assert.match(css, /\.sub-item\s*\{[^}]*flex-wrap:\s*wrap/);
+  assert.match(css, /\.sub-action\s*\{[^}]*flex-wrap:\s*wrap/);
+  assert.match(css, /@media \(max-width: 900px\)[\s\S]*?\.dashboard-grid\s*\{[^}]*grid-template-columns:\s*1fr/);
+});
 test('CORS rejects disallowed origins without permissive headers and allows same-origin / allowlisted', async () => {
   const app = require('../server');
   const server = app.listen(0, '127.0.0.1');
