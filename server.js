@@ -100,7 +100,7 @@ app.use((req, res, next) => {
 });
 app.use('/auth/', rateLimit({ windowMs:15*60*1000,max:60,standardHeaders:'draft-7' }));
 app.use((req,res,next)=> /(^|\/)(firebase-auth|firebase-token)\.js$/i.test(req.path) ? res.sendStatus(404) : next());
-firebaseAuth.install(app, {requireAccount:req=>req.path==='/api/scan' && req.method==='POST'});
+firebaseAuth.install(app, {requireAccount:req=>req.method==='POST' && /^\/api\/scan\/?$/i.test(req.path)});
 app.use(express.static(APP_DIR, { dotfiles: 'deny', index: 'index.html' }));
 
 // --- Cancel guides (served from JSON file, not hardcoded in client) -------
@@ -231,7 +231,7 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true, mode: AI_MODE ? 'ai' : 'keyless', ai: AI_MODE, simulated: false });
 });
 
-app.post('/api/scan', upload.single('file'), async (req, res) => {
+app.post('/api/scan', (req,res,next)=>{ if(firebaseAuth.enabled){try{firebaseAuth.credentials();}catch{return res.status(401).json({error:'Sign in with Google to continue.'});}} return next(); }, upload.single('file'), async (req, res) => {
   try {
     let statementText = '';
     if (req.file) {

@@ -27,3 +27,11 @@ test('public routes stay public; protected routes require verified account and e
   const logout=await req('/auth/logout','https://preview.example.com');assert.equal(logout.status,200);assert.match(logout.headers.get('set-cookie'),/HttpOnly/);assert.match(logout.headers.get('set-cookie'),/Secure/);
  }finally{await new Promise(r=>server.close(r));}
 });
+
+test('real scan route rejects unsigned requests including Express route variants',async()=>{
+ process.env.CORS_ORIGINS='https://preview.example.com';
+ const app=require('../server');const server=app.listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));
+ try{for(const path of ['/api/scan','/api/SCAN/','/API/scan']){
+  const res=await fetch('http://127.0.0.1:'+server.address().port+path,{method:'POST',headers:{Origin:'https://preview.example.com','Content-Type':'application/json'},body:JSON.stringify({text:'synthetic'})});assert.equal(res.status,401,path);
+ }}finally{await new Promise(r=>server.close(r));}
+});
