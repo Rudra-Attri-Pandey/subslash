@@ -1,0 +1,5 @@
+# Firebase authentication preview
+
+This branch uses the existing Void Reformer Auth Firebase project. Authentication is opt-in per deployment (APP_AUTH_MODE=firebase). Public sample and cancellation guides remain available; the statement scan API requires verified Google sign-in and exact same-origin POST. Scans are not persisted by the app. Use synthetic or redacted inputs only; configured AI provider may receive extracted text. Sign-in uses a short-lived, secure HttpOnly cookie and server-verified Firebase Google identity. No tokens are stored in localStorage. Missing/invalid credentials fail closed for protected routes.
+
+Configure exact preview origin on the Firebase authorized-domain list and the four preview environment variables in .env.example. Never add a wildcard domain. Verify guest behavior, real Google sign-in, logout, invalid token rejection, and unauthenticated scan denial, synthetic authenticated scan and sample mode before asking for production approval. No production or launch schedule changes are part of this branch.
